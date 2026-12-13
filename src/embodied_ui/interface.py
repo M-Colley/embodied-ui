@@ -373,7 +373,8 @@ def _geom_defaults(geom: mujoco.MjsGeom) -> None:
     geom.gap = 0.0
     geom.solref = (0.02, 1.0)
     geom.solimp = (0.9, 0.95, 0.001, 0.5, 2.0)
-    geom.solmix = 1.0
+    if hasattr(geom, "solmix"):
+        geom.solmix = 1.0
     geom.priority = 0
     geom.group = 0
     geom.condim = 3
