@@ -35,7 +35,7 @@ def harness():
         timeout=600,
     )
     assert build.returncode == 0, build.stdout + build.stderr
-    dll = HARNESS / "bin" / "Release" / "net9.0" / "EmbodiedUI.Protocol.Harness.dll"
+    dll = HARNESS / "bin" / "Release" / "net10.0" / "EmbodiedUI.Protocol.Harness.dll"
     selftest = subprocess.run(
         ["dotnet", str(dll), "selftest"], capture_output=True, text=True, timeout=120
     )
