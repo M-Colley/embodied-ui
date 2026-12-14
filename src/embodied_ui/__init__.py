@@ -27,6 +27,14 @@ from .devices import (
     Vibrotactor,
     register,
 )
+from .disturbances import (
+    aerial_cruise_trajectory,
+    dalembert_body_wrenches,
+    ground_maneuver_trajectory,
+    imu_trace_trajectory,
+    sample_trajectory,
+    walking_gait_trajectory,
+)
 from .frames import (
     CARLA,
     FLU,
@@ -59,12 +67,24 @@ from .optimization import (
     ParameterBound,
 )
 from .runtime import InterfaceRuntime, Reading, merge_readings
+from .spatial import (
+    AnchorMode,
+    BoundaryEvaluation,
+    BoundaryTracker,
+    HalfSpaceWall,
+    SpatialAnchorConfig,
+    SpatialAnchorController,
+    WorkspaceBoundary,
+)
 from .trace import TraceRecorder
 
 __version__ = "0.1.0"
 
 __all__ = [
     "Axis",
+    "AnchorMode",
+    "BoundaryEvaluation",
+    "BoundaryTracker",
     "Box",
     "CARLA",
     "Capsule",
@@ -82,6 +102,7 @@ __all__ = [
     "ForceCurve",
     "Frame",
     "GLTF",
+    "HalfSpaceWall",
     "Indicator",
     "Interface",
     "InterfaceRuntime",
@@ -108,6 +129,8 @@ __all__ = [
     "Screen",
     "Servo",
     "Slider",
+    "SpatialAnchorConfig",
+    "SpatialAnchorController",
     "Speaker",
     "Sphere",
     "SteeringWheel",
@@ -117,9 +140,16 @@ __all__ = [
     "UNITY",
     "UNREAL",
     "Vibrotactor",
+    "WorkspaceBoundary",
+    "aerial_cruise_trajectory",
+    "dalembert_body_wrenches",
     "extract_motion_sample",
     "extract_motion_trajectory",
+    "ground_maneuver_trajectory",
+    "imu_trace_trajectory",
     "merge_readings",
     "panel_pose",
     "register",
+    "sample_trajectory",
+    "walking_gait_trajectory",
 ]
