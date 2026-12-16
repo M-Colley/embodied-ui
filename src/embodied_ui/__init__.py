@@ -7,6 +7,12 @@ contact by a simulated body, and routed in lockstep to Unity, CARLA or any
 engine speaking the ``embodied-ui/1`` protocol.
 """
 
+from .dataset_etl import (
+    ingest_evtol_flight_telemetry,
+    ingest_opensim_walking_mot,
+    ingest_shl_imu_motion,
+    ingest_waymo_vehicle_trajectory,
+)
 from .devices import (
     DEVICE_TYPES,
     Control,
@@ -77,6 +83,14 @@ from .spatial import (
     WorkspaceBoundary,
 )
 from .trace import TraceRecorder
+from .turbulence import (
+    DiscreteGustEvent,
+    TurbulenceSeverity,
+    TurbulenceSpec,
+    dryden_turbulence_trajectory,
+    inject_urban_canyon_gusts,
+    von_karman_turbulence_trajectory,
+)
 
 __version__ = "0.1.0"
 
@@ -95,6 +109,7 @@ __all__ = [
     "DEVICE_TYPES",
     "Detents",
     "Device",
+    "DiscreteGustEvent",
     "ErgonomicRolloutMetrics",
     "Event",
     "FLU",
@@ -137,19 +152,28 @@ __all__ = [
     "ToggleSwitch",
     "TouchSurface",
     "TraceRecorder",
+    "TurbulenceSeverity",
+    "TurbulenceSpec",
     "UNITY",
     "UNREAL",
     "Vibrotactor",
     "WorkspaceBoundary",
     "aerial_cruise_trajectory",
     "dalembert_body_wrenches",
+    "dryden_turbulence_trajectory",
     "extract_motion_sample",
     "extract_motion_trajectory",
     "ground_maneuver_trajectory",
     "imu_trace_trajectory",
+    "ingest_evtol_flight_telemetry",
+    "ingest_opensim_walking_mot",
+    "ingest_shl_imu_motion",
+    "ingest_waymo_vehicle_trajectory",
+    "inject_urban_canyon_gusts",
     "merge_readings",
     "panel_pose",
     "register",
     "sample_trajectory",
+    "von_karman_turbulence_trajectory",
     "walking_gait_trajectory",
 ]
