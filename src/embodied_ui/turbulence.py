@@ -199,7 +199,7 @@ def _synthesize_psd_series(
 ) -> NDArray[np.float64]:
     if target_sigma <= 0.0:
         return np.zeros(n, dtype=np.float64)
-    freqs_hz = np.fft.rfftfreq(n, d=dt)
+    freqs_hz = np.asarray(np.fft.rfftfreq(n, d=dt), dtype=np.float64)
     omega_spatial = (2.0 * math.pi * freqs_hz) / airspeed
     s_f = (2.0 * math.pi / airspeed) * psd_omega_fn(omega_spatial)
     s_f[0] = 0.0
